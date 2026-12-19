@@ -83,9 +83,9 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 | Función de Kiro | Qué hicimos | Qué problema resolvió |
 |---|---|---|
 | **Specs (SDD)** | Una spec por módulo en `.kiro/specs/`, con `requirements.md`, `design.md` y `tasks.md`. | Acordar el comportamiento antes de programar y poder comprobarlo después. |
-| **Steering** | Tres archivos en `.kiro/steering/` con `inclusion: always`. | La IA conoce las reglas del proyecto en cada sesión sin repetirlas. |
+| **Steering** | Cuatro archivos en `.kiro/steering/` con `inclusion: always`. | La IA conoce las reglas del proyecto en cada sesión sin repetirlas. |
 | **Hooks** | Un hook de tipo `command` que compila el frontend al guardar. | Detectar errores de compilación al instante, sin gastar créditos de IA. |
-| **Skills** | La skill `auditoria-kirothon`. | Revisar el cumplimiento de las reglas de la Kirothon antes de entregar. |
+| **Skills** | Dos skills: `auditoria-kirothon` y `auditar-gis-movil`. | Revisar el cumplimiento de la Kirothon y la calidad del geovisor en móvil antes de entregar. |
 
 ### Specs (desarrollo guiado por especificaciones)
 
@@ -99,7 +99,8 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 - **`product.md`:** el vocabulario del producto. Riesgo solo como `BAJO`, `MEDIO` o `ALTO`, coordenadas GeoJSON siempre `[lng, lat]` y la regla de que la demo no puede caerse si un servicio externo falla.
 - **`tech.md`:** el stack y la razón de cada regla. Los secretos van solo en variables de entorno, CORS abierto para el frontend en otro dominio y commits con prefijo `feat:` o `fix:` en español.
 - **`api-contract.md`:** el contrato único de endpoints y campos JSON. Backend y frontend lo comparten, así que nadie tuvo que adivinar el formato de la API del otro.
-- Los tres usan `inclusion: always`, por lo que Kiro los carga en cada sesión.
+- **`design-system.md`:** la guía de diseño del geovisor. Fija los colores, la distribución sin scroll de página, los controles táctiles y las reglas de contrato del frontend. Una sola guía evita que el aspecto cambie entre componentes y mantiene el contraste legible en pantallas pequeñas.
+- Los cuatro usan `inclusion: always`, por lo que Kiro los carga en cada sesión.
 
 ### Hooks
 
@@ -107,7 +108,10 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 
 ### Skills
 
-`.kiro/skills/auditoria-kirothon/SKILL.md` es una lista de revisión reutilizable. Comprueba que `.kiro/` no esté ignorada por Git, que cada spec tenga sus tres archivos, que los hooks sean de tipo `command`, que no haya secretos en el repositorio y que el README explique cómo ejecutar el proyecto. Se activa pidiéndole a Kiro que audite el proyecto antes de entregar, para no olvidar ningún requisito.
+Tenemos dos listas de revisión reutilizables en `.kiro/skills/`. Cada una se activa pidiéndole a Kiro que la ejecute antes de entregar.
+
+- **`auditoria-kirothon`:** audita todo el repositorio contra las reglas de la Kirothon. Comprueba que `.kiro/` no esté ignorada por Git, que cada spec tenga sus tres archivos, que los hooks sean de tipo `command`, que no haya secretos y que el README explique cómo ejecutar el proyecto.
+- **`auditar-gis-movil`:** audita el geovisor de `frontend/` en móvil y escritorio. Revisa que el mapa ocupe la pantalla sin scroll de página, que los controles táctiles midan al menos 40×40 px, que el panel lateral sea un cajón en móvil, que el contraste sea legible y que no haya secretos en el código del frontend.
 
 ### MCP y Powers
 
@@ -119,6 +123,26 @@ No los usamos en este repositorio.
 - **Trazabilidad:** cada tarea apunta a un requisito y cada requisito importante tiene una prueba que lo comprueba.
 - **Menos retrabajo:** las reglas viven en steering y no hubo que repetirlas en cada conversación.
 - **Un historial del razonamiento:** `design.md` explica por qué se tomó cada decisión técnica, no solo qué se hizo.
+
+## Funciones del geovisor
+
+- **Riesgo por cantón:** 28 cantones de las 4 regiones, con color según el riesgo `BAJO`, `MEDIO` o `ALTO` calculado por el modelo de Machine Learning. Los marcadores en riesgo `ALTO` tienen un pulso.
+- **Efecto de lluvia sobre el mapa:** cada cantón con lluvia mayor a 0 muestra gotas animadas sobre un canvas, dentro de una zona circular con un velo azulado de borde difuminado. La intensidad depende de `lluvia_mm`:
+
+  | Lluvia (mm/h) | Intensidad | Efecto |
+  |---|---|---|
+  | menor a 2.5 | Llovizna | pocas gotas, cortas y lentas |
+  | de 2.5 a 10 | Moderada | más gotas |
+  | de 10 a 30 | Fuerte | gotas largas y rápidas |
+  | mayor a 30 | Torrencial | máxima densidad, longitud y velocidad |
+
+  La zona sigue al mapa al hacer zoom o moverlo, y su radio crece con el zoom. El total de gotas está limitado a 1500 para no ralentizar el equipo, y la animación se pausa cuando la pestaña queda oculta. El botón "Lluvia en el mapa" lo activa o lo apaga (viene activo) y se actualiza con cada refresco de `/clima`.
+- **Simular tormenta:** el botón carga `/simular-tormenta`, con lluvia mayor a 55 mm/h y crecida de ríos en Machala, Río Jubones, Guayaquil, Quito y Tena. En ese modo Machala, Río Jubones, Quito y Tena se dibujan con lluvia torrencial.
+- **Pronóstico de 48 horas:** al tocar un cantón se abre una ventana con la lluvia, el caudal del río, la amenaza y un gráfico del pronóstico.
+- **Radar de lluvia:** capa de RainViewer con botón de Play/Pausa y barra de tiempo.
+- **Reportes ciudadanos:** se pueden crear y ver en el mapa y en una lista, y la función "Alertas cerca de mí (GPS)" muestra los de un radio de 15 km.
+- **Alertas con IA:** boletín por cantón generado por Gemini o Groq, con respaldo por reglas.
+- **Filtros, mapa base y móvil:** filtros por región, riesgo y amenaza, mapa oscuro o satelital, y un panel lateral que en el teléfono se convierte en un cajón.
 
 ## Capturas
 
