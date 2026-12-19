@@ -15,6 +15,10 @@ import clima  # noqa: E402
 import main  # noqa: E402
 from entrenar_modelo import generar_dataset  # noqa: E402
 
+# main.py carga backend/.env; las pruebas deben ser independientes de él (sin red ni claves).
+for _variable in ("MONGODB_URI", "GEMINI_API_KEY", "GROQ_API_KEY"):
+    os.environ.pop(_variable, None)
+
 
 @pytest.fixture(scope="module")
 def cliente():
@@ -115,3 +119,9 @@ def test_alerta_ia_con_respaldo_por_reglas(cliente):
 def test_cors_habilitado(cliente):
     r = cliente.get("/api/ecuador/clima", headers={"Origin": "https://ejemplo.onrender.com"})
     assert r.headers["access-control-allow-origin"] == "*"
+
+
+def test_health(cliente):
+    r = cliente.get("/health")
+    assert r.status_code == 200
+    assert r.json()["estado"] == "ok"

@@ -51,6 +51,12 @@ async def raiz():
     return {"servicio": "HidroAlerta Ecuador GIS", "docs": "/docs", "reportes": repositorio.modo}
 
 
+@app.get("/health")
+async def salud():
+    """Comprobación de salud para Render y herramientas de monitoreo."""
+    return {"estado": "ok", "reportes": repositorio.modo}
+
+
 @app.get("/api/ecuador/clima")
 async def obtener_clima():
     puntos, fuente = await clima.obtener_puntos_base()
