@@ -10,6 +10,7 @@ import {
   RespuestaClima,
   normalizar,
 } from '../models';
+import { calcularKpis, proyectar } from '../logica-controles';
 
 export type Pestana = 'cantones' | 'reportes' | 'alertas';
 export type ClaveFiltro = 'region' | 'riesgo' | 'amenaza';
@@ -89,6 +90,11 @@ export class EstadoService {
       .sort((a, b) => ORDEN_RIESGO[a.riesgo_ml] - ORDEN_RIESGO[b.riesgo_ml] || b.lluvia_mm - a.lluvia_mm);
   });
 
+  readonly horizonteH = signal(0);
+  readonly mostrarMarcadores = signal(true);
+  readonly kpis = computed(() => calcularKpis(this.puntos()));
+  readonly puntosProyectados = computed(() => proyectar(this.puntosFiltrados(), this.horizonteH()));
+
   /** Reportes visibles en la pestaña: los cercanos si hay búsqueda GPS, si no todos. */
   readonly reportesLista = computed(() => {
     const base = this.cercanos()?.items ?? this.reportes();
@@ -122,6 +128,17 @@ export class EstadoService {
 
   limpiarFiltro(clave: ClaveFiltro): void {
     this.filtros.update((f) => ({ ...f, [clave]: new Set<string>() }));
+  }
+
+  /** Reemplaza el filtro por un solo valor, o lo vacía si valor es null. */
+  fijarFiltroUnico(clave: 'region' | 'riesgo', valor: string | null): void {
+    this.filtros.update((f) => ({ ...f, [clave]: valor === null ? new Set<string>() : new Set([valor]) }));
+  }
+
+  /** Devuelve el valor solo si el filtro tiene exactamente un elemento. */
+  valorFiltroUnico(clave: 'region' | 'riesgo'): string | null {
+    const s = this.filtros()[clave];
+    return s.size === 1 ? [...s][0] : null;
   }
 
   // ---- Clima ----
