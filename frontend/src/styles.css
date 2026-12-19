@@ -1102,20 +1102,68 @@ ion-toast.toast-error {
   .marca-texto {
     display: none;
   }
-  .filtros {
-    justify-content: flex-start;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
+  /* Encabezado en dos filas: arriba menú, logo y acciones; abajo los 3 filtros. */
+  :root {
+    --topbar: 108px;
   }
-  .filtros::-webkit-scrollbar {
-    display: none;
+  .topbar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      'menu marca acciones'
+      'filtros filtros filtros';
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+    padding: 8px 10px;
+  }
+  .topbar > .solo-movil {
+    grid-area: menu;
+  }
+  .topbar > .marca {
+    grid-area: marca;
+  }
+  .topbar > .acciones {
+    grid-area: acciones;
+    gap: 6px;
+  }
+  .filtros {
+    grid-area: filtros;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    overflow: visible;
+  }
+  .filtro {
+    min-width: 0;
+  }
+  .filtro-btn {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
+    padding: 4px 8px;
+  }
+  .filtro-etiqueta {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 9px;
+    letter-spacing: 0.05em;
+  }
+  .filtro-valor {
+    max-width: none;
+    min-width: 0;
+    font-size: 12px;
   }
   .menu {
     position: fixed;
     top: calc(var(--topbar) + 2px);
     left: 8px;
-    width: min(300px, 94vw);
+    right: 8px;
+    width: auto;
+    max-width: 420px;
   }
   .panel {
     position: fixed;
