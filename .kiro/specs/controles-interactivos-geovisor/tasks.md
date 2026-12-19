@@ -83,12 +83,12 @@ Se implementa en TypeScript sobre el frontend Angular/Ionic existente. Primero l
 - [x] 7. Checkpoint: compilación y pruebas
   - Ejecutar `npm run test:unit` y `npx ng build` en `frontend/` sin errores.
 
-- [ ] 8. Verificación y entrega
+- [x] 8. Verificación y entrega
   - [x] 8.1 Verificar en navegador: panel de 360 px, sin scroll de página, vuelo al elegir sugerencia, proyección con el slider, demo de simulación y regreso a datos reales
     - _Requirements: 1.1, 1.3, 4.5, 7.7, 8.3_
   - [x] 8.2 Ejecutar la skill `auditar-gis-movil` y corregir hallazgos de tamaños táctiles, contraste y secretos
     - _Requirements: 2.3, 2.6_
-  - [-] 8.3 Actualizar `README.md` con los controles nuevos y confirmar con commits `feat:` en español
+  - [x] 8.3 Actualizar `README.md` con los controles nuevos y confirmar con commits `feat:` en español
     - _Requirements: 9.2_
 
 ## Notes
