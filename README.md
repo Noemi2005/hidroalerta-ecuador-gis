@@ -2,7 +2,22 @@
 
 Alerta temprana de inundaciones y deslizamientos para 28 cantones de Ecuador. Combina datos reales de Open-Meteo, un modelo de Machine Learning (RandomForest) y reportes ciudadanos geolocalizados en MongoDB.
 
-Este repositorio contiene por ahora el **backend** (`backend/`). El frontend se agregará en `frontend/`.
+## Demo en línea
+
+| Parte | URL |
+|---|---|
+| Frontend (geovisor) | https://hidroalerta-ecuador.onrender.com/ |
+| API (backend) | https://hidroalerta-ecuador-api.onrender.com |
+| Documentación de la API | https://hidroalerta-ecuador-api.onrender.com/docs |
+| Estado de la API | https://hidroalerta-ecuador-api.onrender.com/health |
+
+> Están en el plan gratuito de Render: tras 15 minutos sin uso la API se duerme y la primera carga puede tardar de 30 a 60 segundos.
+
+## Estructura
+
+- `backend/`: API en Python (FastAPI, Scikit-learn, MongoDB).
+- `frontend/`: geovisor en Ionic + Angular, Leaflet y Chart.js.
+- `.kiro/`: specs, steering, hooks y skills del proyecto.
 
 ## Ejecutar en local (backend)
 
@@ -41,16 +56,79 @@ python -m pytest -q
 
 Definidos en [`.kiro/steering/api-contract.md`](.kiro/steering/api-contract.md): `GET /api/ecuador/clima`, `GET /api/ecuador/simular-tormenta`, `GET /api/ecuador/reportes`, `GET /api/ecuador/reportes/cercanos`, `POST /api/ecuador/reportes`, `POST /api/ecuador/alerta-ia`.
 
-### Despliegue en Render
+## Ejecutar en local (frontend)
 
-Web Service con raíz `backend/`, build `pip install -r requirements.txt` y comando de inicio `uvicorn main:app --host 0.0.0.0 --port $PORT`.
+Requisitos: Node.js 22 o superior y el backend corriendo en el puerto 8000.
+
+```bash
+cd frontend
+npm install
+npm start            # abre http://localhost:4200
+```
+
+En local el frontend usa `http://localhost:8000` (`src/environments/environment.ts`). En producción usa la API de Render (`environment.prod.ts`).
+
+## Despliegue en Render
+
+**Backend (Web Service):** Root Directory `backend`, Build Command `pip install -r requirements.txt`, Start Command `uvicorn main:app --host 0.0.0.0 --port $PORT`, Health Check Path `/health`. Variables de entorno: `MONGODB_URI`, `MONGODB_DB`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY` y `PYTHON_VERSION=3.12.8`.
+
+**Frontend (Static Site):** Root Directory `frontend`, Build Command `npm install && npm run build`, Publish Directory `dist/frontend/browser`, variable `NODE_VERSION=24` y una regla Rewrite de `/*` a `/index.html`.
 
 ## Cómo usamos Kiro
 
-- **Specs (SDD):** la funcionalidad del backend está en `.kiro/specs/backend-ml-geoespacial/` con `requirements.md` (criterios en notación EARS), `design.md` y `tasks.md`. El código se escribió siguiendo esas tareas y se marcaron como hechas al pasar las pruebas.
-- **Steering:** `.kiro/steering/product.md` (reglas de producto), `tech.md` (stack y por qué) y `api-contract.md` (contrato de API compartido por backend y frontend). Los tres usan `inclusion: always`.
-- **Skills:** `.kiro/skills/auditoria-kirothon/SKILL.md` audita el repositorio contra las reglas de la Kirothon antes de entregar.
-- **Hooks, MCP y Powers:** todavía no los usamos en este repositorio.
+### Por qué elegimos Kiro
+
+Somos un equipo de tres personas (backend, frontend y despliegue) con pocas horas para entregar. Los riesgos más probables eran dos: que backend y frontend no coincidieran en nombres de campos y endpoints, y que un asistente de IA inventara decisiones que nadie había acordado. Kiro nos dio una forma de escribir primero **qué** debe hacer el sistema, dejarlo en archivos versionados dentro del repositorio y pedirle a la IA que implemente solo eso. Cada función de Kiro que usamos resuelve un problema concreto:
+
+| Función de Kiro | Qué hicimos | Qué problema resolvió |
+|---|---|---|
+| **Specs (SDD)** | Una spec por módulo en `.kiro/specs/`, con `requirements.md`, `design.md` y `tasks.md`. | Acordar el comportamiento antes de programar y poder comprobarlo después. |
+| **Steering** | Tres archivos en `.kiro/steering/` con `inclusion: always`. | La IA conoce las reglas del proyecto en cada sesión sin repetirlas. |
+| **Hooks** | Un hook de tipo `command` que compila el frontend al guardar. | Detectar errores de compilación al instante, sin gastar créditos de IA. |
+| **Skills** | La skill `auditoria-kirothon`. | Revisar el cumplimiento de las reglas de la Kirothon antes de entregar. |
+
+### Specs (desarrollo guiado por especificaciones)
+
+- **`backend-ml-geoespacial`:** 6 requisitos con 27 criterios de aceptación escritos en notación EARS (`CUANDO [evento] EL SISTEMA DEBE [comportamiento]`), un `design.md` con las decisiones técnicas y un `tasks.md` con 22 tareas atómicas, todas marcadas como hechas. Cada tarea cita los requisitos que cumple.
+- **Por qué EARS:** cada criterio se puede convertir en una prueba. Por ejemplo, el criterio *"CUANDO Open-Meteo no responde, EL SISTEMA DEBE devolver datos de respaldo"* terminó siendo el respaldo calibrado de `backend/clima.py`, y las pruebas de `backend/tests/test_api.py` (14 en total) lo verifican sin usar la red.
+- **Qué decidimos en `design.md`:** el diseño dejó por escrito decisiones que de otro modo habrían quedado en la cabeza de alguien. Por ejemplo, una sola llamada en lote a Open-Meteo para los 28 cantones, la amenaza derivada de la región y no del modelo, y un repositorio de reportes con dos implementaciones (MongoDB y memoria) para que la demo nunca falle.
+- **`geovisor-frontend`:** la spec del geovisor (requisitos en EARS, diseño y tareas) que guía el trabajo del frontend.
+
+### Steering
+
+- **`product.md`:** el vocabulario del producto. Riesgo solo como `BAJO`, `MEDIO` o `ALTO`, coordenadas GeoJSON siempre `[lng, lat]` y la regla de que la demo no puede caerse si un servicio externo falla.
+- **`tech.md`:** el stack y la razón de cada regla. Los secretos van solo en variables de entorno, CORS abierto para el frontend en otro dominio y commits con prefijo `feat:` o `fix:` en español.
+- **`api-contract.md`:** el contrato único de endpoints y campos JSON. Backend y frontend lo comparten, así que nadie tuvo que adivinar el formato de la API del otro.
+- Los tres usan `inclusion: always`, por lo que Kiro los carga en cada sesión.
+
+### Hooks
+
+`.kiro/hooks/build-frontend-al-guardar.json` compila el frontend cada vez que se guarda un archivo `.ts`. Es de tipo `command` y no `prompt`: compilar es una tarea determinista y no hace falta que una IA la ejecute. Su `matcher` se limita a `src/.*\.ts$`, así que no se dispara con cualquier archivo del repositorio.
+
+### Skills
+
+`.kiro/skills/auditoria-kirothon/SKILL.md` es una lista de revisión reutilizable. Comprueba que `.kiro/` no esté ignorada por Git, que cada spec tenga sus tres archivos, que los hooks sean de tipo `command`, que no haya secretos en el repositorio y que el README explique cómo ejecutar el proyecto. Se activa pidiéndole a Kiro que audite el proyecto antes de entregar, para no olvidar ningún requisito.
+
+### MCP y Powers
+
+No los usamos en este repositorio.
+
+### Qué ganamos con Kiro
+
+- **Un contrato compartido:** backend y frontend se construyeron contra el mismo `api-contract.md`.
+- **Trazabilidad:** cada tarea apunta a un requisito y cada requisito importante tiene una prueba que lo comprueba.
+- **Menos retrabajo:** las reglas viven en steering y no hubo que repetirlas en cada conversación.
+- **Un historial del razonamiento:** `design.md` explica por qué se tomó cada decisión técnica, no solo qué se hizo.
+
+## Capturas
+
+| Vista | Captura |
+|---|---|
+| Geovisor con el riesgo de los 28 cantones y su listado | ![Geovisor con mapa y listado de cantones](docs/capturas/01-geovisor-mapa.png) |
+| Detalle de un cantón: lluvia, caudal del río, amenaza y pronóstico de 48 horas | ![Ventana emergente con el pronóstico de 48 horas](docs/capturas/02-popup-pronostico-48h.png) |
+| Reportes ciudadanos geolocalizados | ![Pestaña de reportes ciudadanos](docs/capturas/03-reportes-ciudadanos.png) |
+| Boletín de alerta generado con IA | ![Pestaña de alertas con boletín de IA](docs/capturas/04-alertas-ia.png) |
+| Mapa base satelital | ![Vista satelital del geovisor](docs/capturas/05-vista-satelital.png) |
 
 ## Supuestos
 
