@@ -1268,7 +1268,8 @@ ion-toast.toast-error {
     line-height: 40px;
   }
   .leaflet-control-attribution a {
-    padding: 8px 4px;
+    display: inline-block;
+    padding: 14px 6px; /* alto táctil de 40 px */
   }
 }
 
