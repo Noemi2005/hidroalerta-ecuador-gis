@@ -24,7 +24,7 @@ Servicios: ApiService (HttpClient), EstadoService (signals), RadarService (RainV
 | Marcadores `L.divIcon` con CSS | El pulso del riesgo ALTO se anima con CSS, sin librerías. |
 | Overlay propio para el modal y toasts de `ToastController` de Ionic | El modal sigue exactamente la guía visual. Los toasts usan el componente Ionic con estilos propios. |
 | Tailwind v4 vía `@tailwindcss/postcss` para el diseño de las plantillas, variables CSS para los tokens | Los tokens de `design-system.md` quedan en un solo lugar. |
-| Bootstrap Icons 1.11.3 fijado y copiado a `assets` por `angular.json` | Íconos sin CDN, la demo funciona sin conexión a CDN. |
+| Bootstrap Icons 1.11.3 fijado e incluido en `styles` de `angular.json` | Íconos sin CDN, la demo funciona sin conexión a CDN. |
 
 ## Modelo de datos (mismos campos que `api-contract.md`)
 ```ts
