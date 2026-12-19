@@ -1740,20 +1740,20 @@ ion-toast.toast-error {
   font-weight: 800;
 }
 
-/* Móvil: hoja inferior de Ionic (0.25 / 0.5 / 0.9) */
+/* Móvil: el menú es una hoja de Ionic que solo se abre con la hamburguesa (0.5 / 0.9) */
 @media (max-width: 920px) {
   .linea-tiempo {
     left: 14px;
     transform: none;
     width: calc(100% - 28px);
-    bottom: calc(25dvh + 14px);
+    bottom: 46px; /* sobre la atribución de OSM (~42 px) */
   }
   .radar-barra {
-    bottom: calc(25dvh + 156px); /* sobre la línea de tiempo (~130 px con controles de 40 px) */
+    bottom: 186px; /* sobre la línea de tiempo (~130 px con controles de 40 px) */
   }
   .leyenda {
     left: 14px;
-    bottom: calc(25dvh + 222px);
+    bottom: 252px;
   }
   ion-modal.hoja-inferior {
     --background: rgba(23, 19, 31, 0.92);
@@ -1805,9 +1805,6 @@ ion-toast.toast-error {
 /* Móvil: con la hoja en 0.25 solo se ve el buscador; al abrirla (menú o arrastre) aparecen
    los KPIs y la lista de cantones se alcanza haciendo scroll dentro de la hoja. */
 @media (max-width: 920px) {
-  ion-content.hoja-colapsada .kpi-rejilla {
-    display: none;
-  }
   ion-modal.hoja-inferior app-panel-lateral {
     display: block;
     flex: none;

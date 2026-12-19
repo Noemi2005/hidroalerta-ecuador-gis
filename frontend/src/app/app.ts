@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnDestroy, OnInit, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
 import { IonApp, IonContent, IonModal } from '@ionic/angular';
 import { BarraTiempo } from './components/barra-tiempo';
 import { FiltroDesplegable } from './components/filtro-desplegable';
@@ -83,18 +83,16 @@ import { EstadoService } from './services/estado.service';
           </aside>
         } @else {
           <ion-modal
-            #hoja
             class="hoja-inferior"
-            [isOpen]="true"
-            [breakpoints]="[0.25, 0.5, 0.9]"
-            [initialBreakpoint]="0.25"
+            [isOpen]="hojaAbierta()"
+            [breakpoints]="[0, 0.5, 0.9]"
+            [initialBreakpoint]="0.9"
             [backdropBreakpoint]="0.5"
-            [canDismiss]="false"
             [handle]="true"
-            (ionBreakpointDidChange)="hojaExpandida.set($any($event).detail.breakpoint > 0.25)"
+            (didDismiss)="hojaAbierta.set(false)"
           >
             <ng-template>
-              <ion-content [class.hoja-colapsada]="!hojaExpandida()">
+              <ion-content>
                 <app-panel-controles />
                 <app-panel-lateral />
               </ion-content>
@@ -141,14 +139,13 @@ import { EstadoService } from './services/estado.service';
 })
 export class App implements OnInit, OnDestroy {
   readonly estado = inject(EstadoService);
-  private readonly hoja = viewChild<IonModal>('hoja');
   private readonly mq =
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(max-width: 920px)')
       : null;
   readonly esMovil = signal(this.mq?.matches ?? false);
-  /** false = hoja en 0.25 (solo buscador); true = hoja abierta (KPIs, filtros y lista). */
-  readonly hojaExpandida = signal(false);
+  /** La hoja del menú (buscador, filtros y cantones) está cerrada por defecto: el mapa queda libre. */
+  readonly hojaAbierta = signal(false);
   private readonly alCambiarMq = (e: MediaQueryListEvent): void => this.esMovil.set(e.matches);
 
   constructor() {
@@ -156,8 +153,7 @@ export class App implements OnInit, OnDestroy {
     effect(() => {
       const sel = this.estado.seleccion();
       if (sel && this.esMovil()) {
-        this.hojaExpandida.set(false);
-        void this.hoja()?.setCurrentBreakpoint(0.25);
+        this.hojaAbierta.set(false);
       }
     });
   }
@@ -172,8 +168,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   abrirHoja(): void {
-    this.hojaExpandida.set(true);
-    void this.hoja()?.setCurrentBreakpoint(0.9);
+    this.hojaAbierta.set(true);
   }
   recargar(): void {
     this.estado.cargarClima(this.estado.modo() === 'SIMULACION');
