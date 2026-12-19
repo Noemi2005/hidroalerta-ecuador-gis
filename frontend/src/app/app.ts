@@ -24,7 +24,7 @@ import { EstadoService } from './services/estado.service';
         </button>
 
         <div class="marca flex items-center gap-2.5">
-          <span class="logo"><i class="bi bi-droplet-half" aria-hidden="true"></i></span>
+          <span class="logo" role="img" aria-label="Logo de HidroAlerta Ecuador" (contextmenu)="$event.preventDefault()" (dragstart)="$event.preventDefault()"></span>
           <span class="marca-texto">
             <b>HidroAlerta Ecuador</b>
             <small>Alerta temprana GIS</small>
