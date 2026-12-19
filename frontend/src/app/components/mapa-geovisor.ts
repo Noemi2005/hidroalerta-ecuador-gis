@@ -173,6 +173,7 @@ export class MapaGeovisor implements AfterViewInit, OnDestroy {
   private grafico?: Chart;
   private lluvia?: CapaLluvia;
   private observador?: ResizeObserver;
+  private alCargarPagina?: () => void;
 
   constructor() {
     // Marcadores de riesgo según filtros y búsqueda.
@@ -313,12 +314,28 @@ export class MapaGeovisor implements AfterViewInit, OnDestroy {
     this.mapa.on('popupclose', () => this.destruirGrafico());
 
     // Mantiene el mapa correcto al abrir/cerrar el panel o girar el dispositivo.
-    this.observador = new ResizeObserver(() => this.mapa.invalidateSize());
+    // Si el contenedor aún no tenía tamaño al crear el mapa (estilos o fuentes cargando),
+    // al recibir su tamaño real se recalcula y se reubica la vista inicial.
+    let vistaFijada = false;
+    this.observador = new ResizeObserver(() => {
+      const caja = this.contenedor().nativeElement;
+      if (!caja.clientWidth || !caja.clientHeight) return;
+      this.mapa.invalidateSize({ animate: false });
+      if (!vistaFijada) {
+        vistaFijada = true;
+        this.mapa.setView(CENTRO_ECUADOR, ZOOM_INICIAL, { animate: false });
+      }
+    });
     this.observador.observe(this.contenedor().nativeElement);
+    // Red de seguridad: cuando termina de cargar toda la página (CSS, fuentes), se recalcula el tamaño.
+    this.alCargarPagina = () => this.mapa.invalidateSize({ animate: false });
+    if (document.readyState === 'complete') requestAnimationFrame(this.alCargarPagina);
+    else window.addEventListener('load', this.alCargarPagina, { once: true });
     this.listo.set(true);
   }
 
   ngOnDestroy(): void {
+    if (this.alCargarPagina) window.removeEventListener('load', this.alCargarPagina);
     this.observador?.disconnect();
     this.destruirGrafico();
     this.lluvia?.destruir();
