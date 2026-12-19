@@ -33,7 +33,7 @@ async def _gemini(prompt: str) -> str | None:
     clave = os.getenv("GEMINI_API_KEY")
     if not clave:
         return None
-    modelo = os.getenv("GEMINI_MODEL", "gemini-2.0-flash")
+    modelo = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
     async with crear_cliente(TIMEOUT) as c:
         r = await c.post(url, headers={"x-goog-api-key": clave},
@@ -65,4 +65,5 @@ async def generar_boletin(d: dict) -> str:
         except Exception:
             continue
     return boletin_por_reglas(d)
+
 
