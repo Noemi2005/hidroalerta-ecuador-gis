@@ -1,5 +1,9 @@
-# Plan de Implementación: geovisor-frontend
+# Implementation Plan: geovisor-frontend
 
+## Overview
+Plan de implementación del módulo `geovisor-frontend`. Cada tarea cita los requisitos que cumple y se marca como hecha solo cuando el código y sus pruebas lo cumplen.
+
+## Tasks
 - [x] 1. Preparar proyecto frontend
   - [x] 1.1 Crear proyecto Angular standalone en `frontend/` con Ionic, Leaflet, Chart.js y Tailwind _Requisitos: 15.1_
   - [x] 1.2 Crear `environment.ts` y `environment.prod.ts` con `apiBase` y el reemplazo en `angular.json` _Requisitos: 15.1, 15.2_
@@ -38,3 +42,20 @@
   - [x] 5.4 Crear hook `command` de build con matcher `src/.*\.ts$`
   - [x] 5.5 Actualizar `README.md` y subir con commits `feat:` en español
   - [x] 5.6 Ejecutar la skill `auditar-gis-movil` en el navegador (320, 390, 768 y 1366 px) y corregir lo que falle _Requisitos: 13.2, 13.3, 13.6_
+
+## Notes
+- Las tareas se marcan como hechas solo cuando el código y sus pruebas lo cumplen.
+- Los commits usan el prefijo `feat:` o `fix:` y el mensaje en español.
+
+## Task Dependency Graph
+```json
+{
+  "waves": [
+    { "id": 0, "tasks": ["1.1", "1.2", "1.3", "1.4"] },
+    { "id": 1, "tasks": ["2.1", "2.2", "2.3", "2.4", "2.5"] },
+    { "id": 2, "tasks": ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.11"] },
+    { "id": 3, "tasks": ["4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7"] },
+    { "id": 4, "tasks": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"] }
+  ]
+}
+```

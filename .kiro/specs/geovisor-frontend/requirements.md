@@ -1,15 +1,15 @@
-# Documento de Requisitos: geovisor-frontend
+# Requirements Document
 
-## Introducción
+## Introduction
 
 Geovisor web/móvil de HidroAlerta Ecuador GIS (`frontend/`). Muestra el riesgo ML por cantón, el radar de lluvia, los reportes ciudadanos y las alertas de IA, consumiendo solo los endpoints de `api-contract.md`.
 
-## Glosario
+## Glossary
 - **Sistema**: la aplicación Ionic + Angular en `frontend/`.
 - **API**: el backend FastAPI con base en `environment.apiBase`.
 - **Punto**: un cantón devuelto en `puntos` de `/api/ecuador/clima`.
 
-## Requisitos
+## Requirements
 
 ### Requisito 1: Geovisor a pantalla completa
 **Historia de usuario:** Como ciudadano, quiero un mapa que ocupe toda la pantalla, para ver Ecuador sin desplazarme por la página.

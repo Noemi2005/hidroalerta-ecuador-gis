@@ -1,14 +1,14 @@
-# Documento de Requisitos: backend-ml-geoespacial
+# Requirements Document
 
-## Introducción
+## Introduction
 Backend de HidroAlerta Ecuador GIS: consulta datos reales de 28 cantones, clasifica el riesgo con Machine Learning, gestiona reportes ciudadanos geoespaciales y genera boletines de alerta. Debe seguir el contrato de `.kiro/steering/api-contract.md`.
 
-## Glosario
+## Glossary
 - **Sistema**: el backend FastAPI en `backend/`.
 - **Punto**: un cantón con coordenadas, clima, riesgo y amenaza.
 - **Reporte**: emergencia ciudadana en formato GeoJSON Point `[lng, lat]`.
 
-## Requisitos
+## Requirements
 
 ### Requisito 1: Clima real por cantón
 **Historia de usuario:** Como ciudadano, quiero ver el clima y el caudal actual de mi cantón, para saber si hay peligro.
