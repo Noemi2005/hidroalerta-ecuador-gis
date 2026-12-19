@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Compilar frontend al guardar TypeScript",
+      "trigger": "PostFileSave",
+      "timeout": 180,
+      "description": "Compila el frontend con ng build cada vez que se guarda un .ts en src/.",
+      "matcher": "src/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "npm --prefix frontend run build -- --configuration development"
+      }
+    }
+  ]
+}
