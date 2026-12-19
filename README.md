@@ -74,6 +74,28 @@ En local el frontend usa `http://localhost:8000` (`src/environments/environment.
 
 **Frontend (Static Site):** Root Directory `frontend`, Build Command `npm install && npm run build`, Publish Directory `dist/frontend/browser`, variable `NODE_VERSION=24` y una regla Rewrite de `/*` a `/index.html`.
 
+## Controles interactivos del geovisor (frontend)
+
+El geovisor (`frontend/`) incluye un panel de controles flotante de 360 px sobre el mapa. En pantallas móviles se muestra como hoja inferior.
+
+- **KPIs en vivo:** cantón más lluvioso ahora, alertas rojas activas y precipitación máxima, calculados con los datos cargados.
+- **Buscador con autocompletado:** busca cantones y provincias mientras se escribe.
+- **Filtros:** Región (Costa, Sierra, Amazonía y Galápagos; en la API Galápagos es `Insular`) y Riesgo (`BAJO`, `MEDIO`, `ALTO`).
+- **Capas:** interruptores para Radar RainViewer, Marcadores ML y Reportes Ciudadanos.
+- **Línea de tiempo +48h:** elige el horizonte de proyección de lluvia, de "Ahora" a +48 h, usando `pronostico_48h`.
+- **Simular Fenómeno El Niño / Tormenta Extrema:** carga `/api/ecuador/simular-tormenta` (modo `SIMULACION`).
+- **Datos Reales en Vivo:** vuelve a `/api/ecuador/clima` (modo `REAL`).
+
+### Pruebas del frontend
+
+La lógica de los controles (filtros, búsqueda, KPIs, línea de tiempo) tiene pruebas con Vitest.
+
+```bash
+cd frontend
+npm install
+npm run test:unit
+```
+
 ## Cómo usamos Kiro
 
 ### Por qué elegimos Kiro
@@ -93,6 +115,7 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 - **Por qué EARS:** cada criterio se puede convertir en una prueba. Por ejemplo, el criterio *"CUANDO Open-Meteo no responde, EL SISTEMA DEBE devolver datos de respaldo"* terminó siendo el respaldo calibrado de `backend/clima.py`, y las pruebas de `backend/tests/test_api.py` (14 en total) lo verifican sin usar la red.
 - **Qué decidimos en `design.md`:** el diseño dejó por escrito decisiones que de otro modo habrían quedado en la cabeza de alguien. Por ejemplo, una sola llamada en lote a Open-Meteo para los 28 cantones, la amenaza derivada de la región y no del modelo, y un repositorio de reportes con dos implementaciones (MongoDB y memoria) para que la demo nunca falle.
 - **`geovisor-frontend`:** la spec del geovisor (requisitos en EARS, diseño y tareas) que guía el trabajo del frontend.
+- **`controles-interactivos-geovisor`:** panel flotante con KPIs, buscador con autocompletado, filtros y capas, línea de tiempo de 48 h y botón de demo de tormenta extrema. Tiene 9 requisitos en EARS, 7 propiedades de corrección y 38 tareas.
 
 ### Steering
 

@@ -1,0 +1,601 @@
+{
+  "pbtResults": {
+    "1.3 Escribir property test de KPIs consistentes con los datos": {
+      "status": "passed",
+      "lastRunTimestamp": 1797715783923
+    },
+    "1.6 Escribir property test de quitar un filtro": {
+      "status": "passed",
+      "lastRunTimestamp": 1797715807482
+    },
+    "1.7 Escribir property test de valor proyectado": {
+      "status": "passed",
+      "lastRunTimestamp": 1797715851278
+    },
+    "1.8 Escribir property test de que la proyección solo cambia la lluvia": {
+      "status": "passed",
+      "lastRunTimestamp": 1797715962439
+    }
+  },
+  "executionHistory": {
+    "1.1 Agregar `vitest`, `jsdom` y `fast-check` como devDependencies de `frontend/` y un script `test:unit` que ejecute `vitest run`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715366976
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715374318
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715531190
+      }
+    ],
+    "1.2 Crear `frontend/src/app/logica-controles.ts` con `HORIZONTES`, `REGIONES_UI`, `calcularKpis`, `sugerencias`, `filtrarPuntos`, `etiquetaRegion`, `lluviaProyectada`, `proyectar` y `maxProyectado`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367137
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715534177
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715715106
+      }
+    ],
+    "1.3 Escribir property test de KPIs consistentes con los datos": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367198
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715721746
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715864591
+      }
+    ],
+    "1.4 Escribir property test de sugerencias válidas y acotadas": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367250
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715724477
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715864984
+      }
+    ],
+    "1.5 Escribir property test de filtro combinado": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367301
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715726573
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715865933
+      }
+    ],
+    "1.6 Escribir property test de quitar un filtro": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367351
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715731135
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715866588
+      }
+    ],
+    "1.7 Escribir property test de valor proyectado": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367405
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715732498
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715867050
+      }
+    ],
+    "1.8 Escribir property test de que la proyección solo cambia la lluvia": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367510
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715873067
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716101849
+      }
+    ],
+    "1.9 Escribir property test de máximo proyectado": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367581
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715875301
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716102533
+      }
+    ],
+    "1.10 Escribir pruebas de casos límite: lista vacía en KPIs y sugerencias, pronóstico vacío o corto, consulta sin coincidencias": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367635
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715876778
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716103854
+      }
+    ],
+    "2. Checkpoint: lógica pura": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367696
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716196495
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716271273
+      }
+    ],
+    "3.1 Agregar `horizonteH`, `mostrarMarcadores`, `kpis` y `puntosProyectados` en `estado.service.ts`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367751
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715879623
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716106404
+      }
+    ],
+    "3.2 Agregar `fijarFiltroUnico` y `valorFiltroUnico` sobre `filtros`, con la región Galápagos mapeada a `Insular`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367805
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716115822
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716190503
+      }
+    ],
+    "3.3 Escribir pruebas de ejemplo del servicio: filtros compartidos con los menús, `cargarClima(true)` y `cargarClima(false)` con API simulada, conservación de puntos y de horizonte ante fallo o recarga": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367872
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716201507
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716272268
+      }
+    ],
+    "4.1 Crear `components/panel-controles.ts` con las tres Tarjeta_KPI y el estado vacío \"—\"": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715367979
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716206360
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716273270
+      }
+    ],
+    "4.2 Agregar el Buscador con autocompletado, lista `role=\"listbox\"`, teclado (flechas, Enter, Escape), mensaje \"Sin resultados\" y llamada a `estado.seleccionar('punto', id)`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368043
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716283017
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716376225
+      }
+    ],
+    "4.3 Agregar Filtro_Region y Filtro_Riesgo como pastillas con `aria-pressed`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368094
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716380953
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716584912
+      }
+    ],
+    "4.4 Agregar los tres Interruptor_Capa con `role=\"switch\"` y `aria-checked`, conectados a `RadarService`, `mostrarMarcadores` y `mostrarReportes`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368143
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716588369
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716760816
+      }
+    ],
+    "4.5 Agregar Boton_Simular rojo y Boton_Real con indicador de carga y estado deshabilitado": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368198
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716764699
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716888344
+      }
+    ],
+    "4.6 Escribir pruebas de ejemplo del componente: KPIs, opciones de filtros, atributos aria, textos de los botones de demo, navegación con teclado y llamadas a servicios": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368253
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716896029
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717084646
+      }
+    ],
+    "5.1 Crear `components/barra-tiempo.ts` con slider de 6 pasos, etiquetas clicables, indicador \"Proyección +Nh\", máximo proyectado y `aria-valuetext`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368385
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716214323
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716273895
+      }
+    ],
+    "5.2 Escribir pruebas de ejemplo: horizonte inicial, cambio por slider y por etiqueta, indicador visible solo con horizonte mayor que 0": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368462
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716289432
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716377544
+      }
+    ],
+    "6.1 Modificar `MapaGeovisor`: marcadores según `mostrarMarcadores` y capa de lluvia alimentada por `puntosProyectados`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368517
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716904317
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717076492
+      }
+    ],
+    "6.2 Modificar `App`: señal `esMovil`, `ion-modal` con breakpoints 0.25, 0.5 y 0.9, botón de menú hacia 0.9, bajada a 0.25 al seleccionar, y `app-barra-tiempo` dentro del mapa": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368566
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716909134
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717078308
+      }
+    ],
+    "6.3 Modificar `FiltroDesplegable` para mostrar \"Galápagos\" en lugar de `Insular` con `etiquetaRegion`, sin cambiar el valor guardado en `filtros`": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368617
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716912428
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717083765
+      }
+    ],
+    "6.4 Modificar `PanelLateral`: retirar el buscador interno y conservar pestañas y listas": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368673
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716912626
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717084511
+      }
+    ],
+    "6.5 Agregar el bloque de estilos nuevos en `styles.css`: panel flotante de 360 px con glassmorphism, tarjetas KPI, pastillas, interruptores, barra de tiempo, botón rojo, desplazamiento de leyenda y radar, y tamaños táctiles de 40×40 px": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368735
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717103245
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717229765
+      }
+    ],
+    "6.6 Verificar que no hay secretos ni endpoints fuera del contrato en los archivos nuevos o modificados": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368858
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717106296
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717230415
+      }
+    ],
+    "7. Checkpoint: compilación y pruebas": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368926
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717236689
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717309473
+      }
+    ],
+    "8.1 Verificar en navegador: panel de 360 px, sin scroll de página, vuelo al elegir sugerencia, proyección con el slider, demo de simulación y regreso a datos reales": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715368983
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717319097
+      },
+      {
+        "executionId": "d4ae70c8-b85a-45af-8647-59628bfdbd95",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797718100847
+      },
+      {
+        "executionId": "d4ae70c8-b85a-45af-8647-59628bfdbd95",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797718203930
+      }
+    ],
+    "8.2 Ejecutar la skill `auditar-gis-movil` y corregir hallazgos de tamaños táctiles, contraste y secretos": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715369036
+      },
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717321867
+      },
+      {
+        "executionId": "d4ae70c8-b85a-45af-8647-59628bfdbd95",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797718090761
+      }
+    ],
+    "8.3 Actualizar `README.md` con los controles nuevos y confirmar con commits `feat:` en español": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797715369091
+      },
+      {
+        "executionId": "d4ae70c8-b85a-45af-8647-59628bfdbd95",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797718212915
+      }
+    ],
+    "1. Preparar herramientas de prueba y lógica pura": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716103942
+      }
+    ],
+    "3. Ampliar EstadoService": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716272374
+      }
+    ],
+    "5. Componente BarraTiempo": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797716377643
+      }
+    ],
+    "4. Componente PanelControles": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717084727
+      }
+    ],
+    "6. Integración con mapa y estructura de la aplicación": [
+      {
+        "executionId": "87fd0263-291d-4f42-b84d-881146492138",
+        "chatSessionId": "sess_ccc19442-a04c-4c4b-bafa-5a0dea91ac14",
+        "timestamp": 1797717230634
+      }
+    ]
+  }
+}
