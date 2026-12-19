@@ -106,7 +106,7 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 |---|---|---|
 | **Specs (SDD)** | Una spec por módulo en `.kiro/specs/`, con `requirements.md`, `design.md` y `tasks.md`. | Acordar el comportamiento antes de programar y poder comprobarlo después. |
 | **Steering** | Cuatro archivos en `.kiro/steering/` con `inclusion: always`. | La IA conoce las reglas del proyecto en cada sesión sin repetirlas. |
-| **Hooks** | Un hook de tipo `command` que compila el frontend al guardar. | Detectar errores de compilación al instante, sin gastar créditos de IA. |
+| **Hooks** | Dos hooks de tipo `command`: compilar el frontend y correr las pruebas del backend al guardar. | Detectar errores de compilación al instante, sin gastar créditos de IA. |
 | **Skills** | Dos skills: `auditoria-kirothon` y `auditar-gis-movil`. | Revisar el cumplimiento de la Kirothon y la calidad del geovisor en móvil antes de entregar. |
 
 ### Specs (desarrollo guiado por especificaciones)
@@ -127,7 +127,10 @@ Somos un equipo de tres personas (backend, frontend y despliegue) con pocas hora
 
 ### Hooks
 
-`.kiro/hooks/build-frontend-al-guardar.json` compila el frontend cada vez que se guarda un archivo `.ts`. Es de tipo `command` y no `prompt`: compilar es una tarea determinista y no hace falta que una IA la ejecute. Su `matcher` se limita a `src/.*\.ts$`, así que no se dispara con cualquier archivo del repositorio.
+Hay dos hooks en `.kiro/hooks/`, ambos de tipo `command` (tareas deterministas que no gastan créditos de IA) y con un `matcher` preciso:
+
+- `build-frontend-al-guardar.json`: compila el frontend cuando se guarda un `.ts` (`src/.*\.ts$`).
+- `pruebas-backend-al-guardar.json`: ejecuta las 14 pruebas de pytest cuando se guarda un `.py` de `backend/` (`backend/.*\.py$`).
 
 ### Skills
 

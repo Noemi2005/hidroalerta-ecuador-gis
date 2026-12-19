@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pruebas del backend al guardar Python",
+      "trigger": "PostFileSave",
+      "timeout": 120,
+      "description": "Ejecuta las pruebas pytest del backend cada vez que se guarda un archivo .py de backend/. Es un comando de shell, no gasta créditos de IA.",
+      "matcher": "backend/.*\\.py$",
+      "action": {
+        "type": "command",
+        "command": "python -m pytest backend/tests -q"
+      }
+    }
+  ]
+}
