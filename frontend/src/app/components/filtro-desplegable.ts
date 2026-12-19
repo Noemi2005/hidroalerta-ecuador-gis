@@ -1,6 +1,7 @@
 import { Component, ElementRef, HostListener, computed, inject, input, signal } from '@angular/core';
 import { ClaveFiltro, EstadoService } from '../services/estado.service';
 import { normalizar } from '../models';
+import { etiquetaRegion } from '../logica-controles';
 
 /** Filtro segmentado: etiqueta, valor debajo y menú con buscador y casillas con contador. */
 @Component({
@@ -39,7 +40,7 @@ import { normalizar } from '../models';
                   (change)="estado.alternarFiltro(clave(), o.valor)"
                 />
                 <span class="caja" aria-hidden="true"></span>
-                <span class="menu-texto">{{ o.valor }}</span>
+                <span class="menu-texto">{{ mostrar(o.valor) }}</span>
                 <span class="contador mono">{{ o.cuenta }}</span>
               </label>
             } @empty {
@@ -66,15 +67,20 @@ export class FiltroDesplegable {
   readonly abierto = signal(false);
   readonly texto = signal('');
 
+  /** Texto mostrado de una opción; el valor guardado no cambia. */
+  mostrar(v: string): string {
+    return this.clave() === 'region' ? etiquetaRegion(v) : v;
+  }
+
   readonly visibles = computed(() => {
     const q = normalizar(this.texto());
-    return this.estado.opciones(this.clave()).filter((o) => !q || normalizar(o.valor).includes(q));
+    return this.estado.opciones(this.clave()).filter((o) => !q || normalizar(this.mostrar(o.valor)).includes(q));
   });
 
   readonly valor = computed(() => {
     const sel = [...this.estado.filtros()[this.clave()]];
     if (!sel.length) return 'Todos';
-    return sel.length === 1 ? sel[0] : `${sel.length} seleccionados`;
+    return sel.length === 1 ? this.mostrar(sel[0]) : `${sel.length} seleccionados`;
   });
 
   @HostListener('document:click', ['$event'])

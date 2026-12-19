@@ -1,16 +1,18 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
-import { IonApp } from '@ionic/angular';
+import { Component, OnDestroy, OnInit, effect, inject, signal, viewChild } from '@angular/core';
+import { IonApp, IonContent, IonModal } from '@ionic/angular';
+import { BarraTiempo } from './components/barra-tiempo';
 import { FiltroDesplegable } from './components/filtro-desplegable';
 import { MapaGeovisor } from './components/mapa-geovisor';
 import { ModalReporte } from './components/modal-reporte';
+import { PanelControles } from './components/panel-controles';
 import { PanelLateral } from './components/panel-lateral';
 import { EstadoService } from './services/estado.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [IonApp, DatePipe, FiltroDesplegable, MapaGeovisor, ModalReporte, PanelLateral],
+  imports: [IonApp, IonModal, IonContent, DatePipe, BarraTiempo, FiltroDesplegable, MapaGeovisor, ModalReporte, PanelControles, PanelLateral],
   template: `
     <ion-app class="app">
       <header class="topbar">
@@ -18,7 +20,7 @@ import { EstadoService } from './services/estado.service';
           class="icono-btn solo-movil"
           type="button"
           aria-label="Abrir panel de cantones"
-          (click)="estado.panelAbierto.set(true)"
+          (click)="abrirHoja()"
         >
           <i class="bi bi-list"></i>
         </button>
@@ -74,18 +76,34 @@ import { EstadoService } from './services/estado.service';
       </header>
 
       <div class="cuerpo">
-        @if (estado.panelAbierto()) {
-          <div class="fondo-cajon" (click)="estado.panelAbierto.set(false)"></div>
+        @if (!esMovil()) {
+          <aside class="panel" aria-label="Panel de control y cantones">
+            <app-panel-controles />
+            <app-panel-lateral />
+          </aside>
+        } @else {
+          <ion-modal
+            #hoja
+            class="hoja-inferior"
+            [isOpen]="true"
+            [breakpoints]="[0.25, 0.5, 0.9]"
+            [initialBreakpoint]="0.25"
+            [backdropBreakpoint]="0.5"
+            [canDismiss]="false"
+            [handle]="true"
+          >
+            <ng-template>
+              <ion-content>
+                <app-panel-controles />
+                <app-panel-lateral />
+              </ion-content>
+            </ng-template>
+          </ion-modal>
         }
-        <aside class="panel" [class.abierto]="estado.panelAbierto()" aria-label="Panel de cantones">
-          <button class="icono-btn cerrar-panel solo-movil" type="button" aria-label="Cerrar panel" (click)="estado.panelAbierto.set(false)">
-            <i class="bi bi-x-lg"></i>
-          </button>
-          <app-panel-lateral />
-        </aside>
 
         <main class="mapa-area">
           <app-mapa-geovisor />
+          <app-barra-tiempo />
           @if (estado.modo() === 'SIMULACION') {
             <div class="insignia-sim" role="status"><i class="bi bi-exclamation-triangle-fill"></i> MODO SIMULACIÓN</div>
           }
@@ -120,14 +138,38 @@ import { EstadoService } from './services/estado.service';
     </ion-app>
   `,
 })
-export class App implements OnInit {
+export class App implements OnInit, OnDestroy {
   readonly estado = inject(EstadoService);
+  private readonly hoja = viewChild<IonModal>('hoja');
+  private readonly mq =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 920px)')
+      : null;
+  readonly esMovil = signal(this.mq?.matches ?? false);
+  private readonly alCambiarMq = (e: MediaQueryListEvent): void => this.esMovil.set(e.matches);
+
+  constructor() {
+    this.mq?.addEventListener('change', this.alCambiarMq);
+    effect(() => {
+      const sel = this.estado.seleccion();
+      if (sel && this.esMovil()) {
+        void this.hoja()?.setCurrentBreakpoint(0.25);
+      }
+    });
+  }
 
   ngOnInit(): void {
     this.estado.cargarClima();
     this.estado.cargarReportes();
   }
 
+  ngOnDestroy(): void {
+    this.mq?.removeEventListener('change', this.alCambiarMq);
+  }
+
+  abrirHoja(): void {
+    void this.hoja()?.setCurrentBreakpoint(0.9);
+  }
   recargar(): void {
     this.estado.cargarClima(this.estado.modo() === 'SIMULACION');
     this.estado.cargarReportes();

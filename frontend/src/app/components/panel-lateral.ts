@@ -8,18 +8,6 @@ import { EstadoService, Pestana } from '../services/estado.service';
   standalone: true,
   imports: [IonSpinner],
   template: `
-    <div class="panel-buscador">
-      <i class="bi bi-search" aria-hidden="true"></i>
-      <input
-        class="input"
-        type="search"
-        placeholder="Buscar cantón o provincia…"
-        aria-label="Buscar cantón o provincia"
-        [value]="estado.busqueda()"
-        (input)="estado.busqueda.set($any($event.target).value)"
-      />
-    </div>
-
     <div class="pestanas" role="tablist">
       @for (t of pestanas; track t.id) {
         <button

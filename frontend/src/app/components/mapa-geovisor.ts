@@ -179,7 +179,16 @@ export class MapaGeovisor implements AfterViewInit, OnDestroy {
     // Marcadores de riesgo según filtros y búsqueda.
     effect(() => {
       if (!this.listo()) return;
-      this.dibujarPuntos(this.estado.puntosFiltrados());
+      const visible = this.estado.mostrarMarcadores();
+      const puntos = this.estado.puntosFiltrados();
+      if (!visible) {
+        this.capaPuntos.clearLayers();
+        this.marcadoresPunto.clear();
+        this.mapa.removeLayer(this.capaPuntos);
+        return;
+      }
+      if (!this.mapa.hasLayer(this.capaPuntos)) this.capaPuntos.addTo(this.mapa);
+      this.dibujarPuntos(puntos);
     });
     // Capa de reportes ciudadanos.
     effect(() => {
@@ -222,7 +231,7 @@ export class MapaGeovisor implements AfterViewInit, OnDestroy {
     // Efecto de lluvia por cantón: se actualiza con cada refresco de /clima o de filtros.
     effect(() => {
       if (!this.listo()) return;
-      this.lluvia?.actualizar(this.estado.puntosFiltrados(), this.estado.modo());
+      this.lluvia?.actualizar(this.estado.puntosProyectados(), this.estado.modo());
     });
     // Interruptor "Lluvia en el mapa".
     effect(() => {
