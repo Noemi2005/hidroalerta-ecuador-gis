@@ -28,7 +28,7 @@ Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryS
 
 const CENTRO_ECUADOR: L.LatLngExpression = [-1.8312, -78.1834];
 const ZOOM_INICIAL = 7;
-const URL_OSCURO = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const URL_OSCURO = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const URL_SATELITE =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 
@@ -158,9 +158,9 @@ export class MapaGeovisor implements AfterViewInit, OnDestroy {
 
   private mapa!: L.Map;
   private baseOscura = L.tileLayer(URL_OSCURO, {
-    subdomains: 'abcd',
     maxZoom: 19,
-    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    className: 'base-osm-oscura',
+    attribution: '&copy; Colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
   });
   private baseSatelite = L.tileLayer(URL_SATELITE, { maxZoom: 19, attribution: 'Tiles &copy; Esri' });
   private capaPuntos = L.layerGroup();

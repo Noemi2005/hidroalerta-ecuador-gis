@@ -1262,3 +1262,8 @@ ion-toast.toast-error {
   box-shadow: 0 0 0 2px rgba(144, 70, 255, 0.28);
   border-color: var(--brand);
 }
+
+/* Mapa base OpenStreetMap oscurecido (CARTO ahora exige API key). */
+.leaflet-tile-pane .base-osm-oscura {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.9) saturate(0.6);
+}
