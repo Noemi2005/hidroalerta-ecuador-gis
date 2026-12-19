@@ -1801,3 +1801,23 @@ ion-toast.toast-error {
     width: min(560px, calc(100% - 460px));
   }
 }
+
+/* Móvil: con la hoja en 0.25 solo se ve el buscador; al abrirla (menú o arrastre) aparecen
+   los KPIs y la lista de cantones se alcanza haciendo scroll dentro de la hoja. */
+@media (max-width: 920px) {
+  ion-content.hoja-colapsada .kpi-rejilla {
+    display: none;
+  }
+  ion-modal.hoja-inferior app-panel-lateral {
+    display: block;
+    flex: none;
+    min-height: 0;
+  }
+  ion-modal.hoja-inferior .panel-cuerpo {
+    flex: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+}

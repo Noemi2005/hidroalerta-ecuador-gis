@@ -91,9 +91,10 @@ import { EstadoService } from './services/estado.service';
             [backdropBreakpoint]="0.5"
             [canDismiss]="false"
             [handle]="true"
+            (ionBreakpointDidChange)="hojaExpandida.set($any($event).detail.breakpoint > 0.25)"
           >
             <ng-template>
-              <ion-content>
+              <ion-content [class.hoja-colapsada]="!hojaExpandida()">
                 <app-panel-controles />
                 <app-panel-lateral />
               </ion-content>
@@ -146,6 +147,8 @@ export class App implements OnInit, OnDestroy {
       ? window.matchMedia('(max-width: 920px)')
       : null;
   readonly esMovil = signal(this.mq?.matches ?? false);
+  /** false = hoja en 0.25 (solo buscador); true = hoja abierta (KPIs, filtros y lista). */
+  readonly hojaExpandida = signal(false);
   private readonly alCambiarMq = (e: MediaQueryListEvent): void => this.esMovil.set(e.matches);
 
   constructor() {
@@ -153,6 +156,7 @@ export class App implements OnInit, OnDestroy {
     effect(() => {
       const sel = this.estado.seleccion();
       if (sel && this.esMovil()) {
+        this.hojaExpandida.set(false);
         void this.hoja()?.setCurrentBreakpoint(0.25);
       }
     });
@@ -168,6 +172,7 @@ export class App implements OnInit, OnDestroy {
   }
 
   abrirHoja(): void {
+    this.hojaExpandida.set(true);
     void this.hoja()?.setCurrentBreakpoint(0.9);
   }
   recargar(): void {
