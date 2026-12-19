@@ -11,7 +11,7 @@ Ejecuta esta skill antes de cada entrega que toque `frontend/`. Reporta cada pun
 - `html`, `body` y el contenedor raíz usan `height: 100%`/`100dvh` y `overflow: hidden` en `frontend/src/styles.css`.
 - Ningún elemento de primer nivel usa `100vh` más margen o padding sin `box-sizing: border-box`.
 - Prueba en el navegador (320, 390, 768 y 1366 px de ancho): `document.documentElement.scrollHeight <= window.innerHeight` y `scrollWidth <= innerWidth`.
-- El mapa Leaflet llena el área entre la barra superior (64 px) y la barra de estado (28 px).
+- El mapa Leaflet llena el área entre la barra superior y la barra de estado (28 px). La barra superior mide 64 px en escritorio y 108 px en móvil, donde se divide en dos filas (menú, logo y acciones arriba; filtros abajo).
 
 ## 2. Controles táctiles de mínimo 40×40 px
 - En `@media (max-width: 920px)` o `(pointer: coarse)` todos los `button`, `input`, `select`, casillas y controles flotantes miden al menos 40×40 px.

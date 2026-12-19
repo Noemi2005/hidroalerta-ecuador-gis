@@ -31,10 +31,10 @@
   - [x] 4.5 Crear `ModalReporte` con validación y envío _Requisitos: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7_
   - [x] 4.6 Crear la barra de estado (`footer.statusbar` en `app.ts`) con coordenadas, zoom, modo y última actualización _Requisitos: 1.3, 1.4, 14.2_
   - [x] 4.7 Cajón móvil del panel y menú _Requisitos: 13.2, 13.3_
-- [ ] 5. Calidad y entrega
+- [x] 5. Calidad y entrega
   - [x] 5.1 Compilar con `ng build` sin errores _Requisitos: todos_
   - [x] 5.2 Verificar en navegador (sin scroll de página, marcadores, popup) _Requisitos: 1.1, 1.2, 3.1_
   - [x] 5.3 Crear skill `auditar-gis-movil` en `.kiro/skills/` _Requisitos: 13.6_
   - [x] 5.4 Crear hook `command` de build con matcher `src/.*\.ts$`
   - [x] 5.5 Actualizar `README.md` y subir con commits `feat:` en español
-  - [ ] 5.6 Ejecutar la skill `auditar-gis-movil` en el navegador (320, 390, 768 y 1366 px) y corregir lo que falle _Requisitos: 13.2, 13.3, 13.6_
+  - [x] 5.6 Ejecutar la skill `auditar-gis-movil` en el navegador (320, 390, 768 y 1366 px) y corregir lo que falle _Requisitos: 13.2, 13.3, 13.6_
