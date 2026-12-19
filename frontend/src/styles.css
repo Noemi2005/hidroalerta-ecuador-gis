@@ -1440,22 +1440,21 @@ ion-toast.toast-error {
   font-size: 13px;
 }
 .kpi-etiqueta {
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--muted);
   line-height: 1.2;
 }
 .kpi-valor {
   display: block;
-  font-size: 19px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
   color: var(--title);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .kpi-tarjeta:nth-child(2) .kpi-icono,
 .kpi-tarjeta:nth-child(2) .kpi-valor {
